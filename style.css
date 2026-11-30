@@ -1,0 +1,394 @@
+* {
+    box-sizing: border-box;
+}
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+body {
+    background: #000000;
+    margin: 0;
+    padding: 20px;
+    width: 100%;
+    overflow-x: hidden;
+}
+/* Keep your hidden pages hidden */
+.page {
+    display: none;
+}
+#homeW,
+#aboutWrapper,
+#gameWrapper,
+#designWrapper,
+#artWrapper {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto 30px auto;
+    padding: 15px;
+    border-width: 50px;
+    border-style: solid;
+    border-radius: 30px;
+}
+/* Preserve your original section colors */
+#homeW {
+    background-color: #000000;
+    border-color: #7f888a;
+    border-radius: 30px;
+}
+#aboutWrapper {
+    background-color: #000000;
+    border-color: #56705f;
+    border-radius: 30px;
+}
+#gameWrapper {
+    background-color: #000000;
+    border-color: #990261;
+}
+#designWrapper {
+    background-color: #000000;
+    border-color: #5a017b;
+    border-radius: 30px;
+}
+#artWrapper {
+    background-color: #000000;
+    border-color: #9e091c;
+    border-radius: 30px;
+}
+/* BANNERS AND CONTENT AREAS */
+#homeB,
+#home,
+#aboutBanner,
+#aboutPage,
+#backAbout,
+#gameBanner,
+#gamePage,
+#backGame,
+#designBanner,
+#designPage,
+#backDesign,
+#artBanner,
+#artPage,
+#backArt {
+    width: 100%;
+    max-width: 1140px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 10px solid #000000;
+}
+/* Banner heights can grow with their text */
+#homeB,
+#aboutBanner,
+#gameBanner,
+#designBanner,
+#artBanner {
+    min-height: 120px;
+    height: auto;
+}
+/* Section backgrounds */
+#homeB,
+#home {
+    background-color: #7f888a;
+}
+#aboutBanner,
+#aboutPage,
+#backAbout {
+    background-color: #56705f;
+}
+#gameBanner,
+#gamePage,
+#backGame {
+    background-color: #990261;
+}
+#designBanner,
+#designPage,
+#backDesign {
+    background-color: #5a017b;
+}
+#artBanner,
+#artPage,
+#backArt {
+    background-color: #9e091c;
+}
+/* TEXT */
+h1 {
+    color: #000000;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(2.2rem, 6vw, 6em);
+    text-align: center;
+    text-decoration: underline;
+    margin: 0;
+    text-shadow: #000000 5px 0 5px;
+    overflow-wrap: break-word;
+}
+h2 {
+    color: #000000;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(1.3rem, 3vw, 3em);
+    text-align: center;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+p {
+    color: #000000;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(1rem, 2vw, 2em);
+    line-height: 1.4;
+    text-align: center;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+/* BUTTONS AND LINKS */
+button {
+    cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+#about,
+#game,
+#design,
+#art {
+    color: #000000;
+    background-color: #7f888a;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 3em);
+    display: block;
+    border: none;
+    margin: 0 auto;
+    text-align: center;
+    padding: 5px 15px;
+}
+#about:hover,
+#game:hover,
+#design:hover,
+#art:hover {
+    color: #ffffff;
+    text-shadow: #000000 5px 0 5px;
+}
+.backA,
+.backG,
+.backD,
+.back3D {
+    color: #000000;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.5vw, 2.5em);
+    display: block;
+    border: none;
+    margin: 0 auto;
+    text-align: center;
+    padding: 5px 15px;
+}
+.backA {
+    background-color: #56705f;
+}
+.backG {
+    background-color: #990261;
+}
+.backD {
+    background-color: #5a017b;
+}
+.back3D {
+    background-color: #9e091c;
+}
+.backA:hover,
+.backG:hover,
+.backD:hover,
+.back3D:hover {
+    color: #ffffff;
+    text-shadow: #000000 5px 0 5px;
+}
+#next,
+#next2 {
+    color: #000000;
+    background-color: #9e091c;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 3.5em);
+    display: block;
+    border: none;
+    margin: 10px auto;
+    text-align: center;
+    padding: 5px 20px;
+}
+#next:hover,
+#next2:hover {
+    color: #ffffff;
+    text-shadow: #000000 5px 0 5px;
+}
+a {
+    color: #000000;
+    font-family: "argent-pixel-cf", sans-serif;
+    font-size: clamp(1.3rem, 3vw, 3em);
+    font-weight: 700;
+    font-style: italic;
+    text-decoration: underline;
+    display: block;
+    margin: 10px auto;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+a:hover {
+    color: #ffffff;
+    text-shadow: #000000 5px 0 5px;
+}
+/* IMAGES AND EMBEDDED MEDIA */
+#me {
+    width: 50%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border: 10px solid #000000;
+    display: block;
+    object-fit: contain;
+}
+#goblins {
+    width: 50%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    object-fit: contain;
+}
+/* Videos, images, and embedded projects */
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    border: 10px solid #000000;
+    margin: 15px auto;
+}
+/* TABLET LAYOUT */
+@media screen and (max-width: 900px) {
+    body {
+        padding: 10px;
+    }
+    #homeW,
+    #aboutWrapper,
+    #gameWrapper,
+    #designWrapper,
+    #artWrapper {
+        border-width: 25px;
+        padding: 10px;
+    }
+    #homeB,
+    #home,
+    #aboutBanner,
+    #aboutPage,
+    #backAbout,
+    #gameBanner,
+    #gamePage,
+    #backGame,
+    #designBanner,
+    #designPage,
+    #backDesign,
+    #artBanner,
+    #artPage,
+    #backArt {
+        padding: 15px;
+        margin: 10px auto;
+        border-width: 6px;
+    }
+    #me {
+        width: 75%;
+    }
+    #goblins {
+        width: 75%;
+    }
+}
+/* PHONE LAYOUT */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+    #homeW,
+    #aboutWrapper,
+    #gameWrapper,
+    #designWrapper,
+    #artWrapper {
+        width: 100%;
+        padding: 5px;
+        border-width: 10px;
+        border-radius: 25px;
+    }
+    #homeB,
+    #home,
+    #aboutBanner,
+    #aboutPage,
+    #backAbout,
+    #gameBanner,
+    #gamePage,
+    #backGame,
+    #designBanner,
+    #designPage,
+    #backDesign,
+    #artBanner,
+    #artPage,
+    #backArt {
+        width: 100%;
+        padding: 12px;
+        margin: 8px auto;
+        border-width: 4px;
+        border-radius: 20px;
+    }
+    #homeB,
+    #aboutBanner,
+    #gameBanner,
+    #designBanner,
+    #artBanner {
+        min-height: 0;
+    }
+    h1 {
+        font-size: clamp(2rem, 9vw, 3.5rem);
+    }
+    h2 {
+        font-size: clamp(1.1rem, 5vw, 1.7rem);
+    }
+    p {
+        font-size: clamp(1rem, 4vw, 1.3rem);
+    }
+    #about,
+    #game,
+    #design,
+    #art {
+        font-size: clamp(1.4rem, 6vw, 2rem);
+    }
+    .backA,
+    .backG,
+    .backD,
+    .back3D {
+        font-size: clamp(1.2rem, 5vw, 1.7rem);
+    }
+    #next,
+    #next2 {
+        font-size: clamp(1.3rem, 6vw, 2rem);
+    }
+    #me {
+        width: 100%;
+    }
+    #goblins {
+        width: 100%;
+    }
+    iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        border-width: 5px;
+        border-radius: 8px;
+    }
+    a {
+        font-size: clamp(1.2rem, 5vw, 1.7rem);
+    }
+}
