@@ -1,0 +1,91 @@
+body{
+    margin: 0;
+    background-color: rgb(93, 93, 93);
+    font-family: "fairwater-deco-serif", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #ffd700;
+}
+
+header{
+    background-color: rgb(137, 43, 226);
+}
+
+h1{
+    font-family: "wayfinder-cf", serif;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    padding: 24px;
+    width: 80%;
+    display: inline-block;
+}
+
+h2{
+    margin: 0;
+    font-size: 2em;
+    align-self: end;
+    color: rgb(0, 0, 0);
+}
+
+h3{
+    color: rgb(0, 0, 0);
+}
+
+#container{
+    height: 100vh;
+    min-width: 100px;
+    background: no-repeat url('img/Inner_Harbor_2020.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+section{
+    width: 65%;
+    position: absolute;
+    top: 60%;
+    left: 17%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2em;
+}
+
+#buttonbox{
+    text-align: center;
+    background-color: rgb(255, 255, 255);
+    padding: 1em;
+    border: 16px black;
+}
+
+button{
+    padding: 1.5em 2,5em;
+    border-radius: 16px;
+    background-color: rgb(129, 0, 164);
+}
+
+button:hover{
+    background-color: rgb(33, 1, 33);
+    filter: drop-shadow(2px 4px 1.2px black);
+}
+
+button:active{
+    background-color: rgb(255, 255, 255);
+    filter: drop-shadow(2px 4px 11.2px rgb(0, 0, 255));
+}
+
+p{
+    font-family: "mandevilla", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: .75em;
+    color: rgb(0, 0, 0);
+}
+
+.icon{
+    display: inline-block;
+    padding: 1em;
+}
+
+a img:hover{
+    filter: hue-rotate(-30deg);
+}

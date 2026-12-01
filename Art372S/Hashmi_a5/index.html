@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Movie Viewer</title>
+        <link href="landscape.css" rel="stylesheet" media="all and (orientation:landscape)">
+        <link href="portrait.css" rel="stylesheet" media="all and (orientation:portrait)">
+        <link rel="stylesheet" href="https://use.typekit.net/bnk1bcm.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"> </script>
+        <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js"> </script>
+    </head>
+    <body>
+        <div id="wrapper">
+            <div id="banner">
+                <h1>Movie Viewer</h1>
+            </div>
+            <div id="device">
+                <img src="img/Button1Two.png" id="b1">
+                <audio id="sound1"><source src="audio/1.mp3" type="audio/mp3"></audio>
+                <img src="img/Button2Two.png" id="b2">
+                <audio id="sound2"><source src="audio/2.mp3" type="audio/mp3"></audio>
+                <img src="img/Button3Two.png" id="b3">
+                <audio id="sound3"><source src="audio/3.mp3" type="audio/mp3"></audio>
+                <img src="img/Button4Two.png" id="b4">
+                <audio id="sound4"><source src="audio/4.mp3" type="audio/mp3"></audio>
+                <img src="img/Button5.png" id="b5">
+                <audio id="sound5"><source src="audio/5.mp3" type="audio/mp3"></audio>
+                <div class="f1">
+                    <h2>Fact 1:</h2>
+                    <p>It orginated in 1973 by Fisher Price, , an American toy company founded in 1930 by Herman Fisher, Irving Price, Helen Schelle, and Margaret Evans-Price.</p>
+                </div>
+                <div class="f2">
+                    <h2>Fact 2:</h2>
+                    <p>It is a battery-free, handheld plastic device that used a hand crank and a lens system to play silent films.</p>
+                </div>
+                <div class="f3">
+                    <h2>Fact 3:</h2>
+                    <p>There are 70 movie cartridges featured cartoons and characters from Disney, Warner Bros, and Sesame Street.</p>
+                </div>
+                <div class="f4">
+                    <h2>Fact 4:</h2>
+                    <p>Some famous linceses include Mickey Mouse, Snow White, and Lonesome Ghosts, Big Bird and Cookie Monster, Bugs Bunny, Peanuts, and Pink Panther.</p>
+                </div>
+                <div class="f5">
+                    <h2>Fact 5:</h2>
+                    <p> Later Variants followed by the Movie Viewer Theater in 1977 and rebranded as the Cartoon Viewer in 1986.</p>
+                </div>
+            </div>
+        </div>
+        <script>
+            $('#b1').click(function(){
+                $('#b1').effect("shake",{times: 1},200);
+                $('.f1').show();
+                $('.f2').hide();
+                $('.f3').hide();
+                $('.f4').hide();
+                $('.f5').hide();
+                $('#sound1').trigger("play");
+                $('#sound2').trigger("pause").prop("currentTime",0);
+                $('#sound3').trigger("pause").prop("currentTime",0);
+                $('#sound4').trigger("pause").prop("currentTime",0);
+                $('#sound5').trigger("pause").prop("currentTime",0);
+            })
+            $('#b2').click(function(){
+                $('#b2').effect("highlight",200);
+                $('.f2').show();
+                $('.f1').hide();
+                $('.f3').hide();
+                $('.f4').hide();
+                $('.f5').hide();
+                $('#sound2').trigger("play");
+                $('#sound1').trigger("pause").prop("currentTime",0);
+                $('#sound3').trigger("pause").prop("currentTime",0);
+                $('#sound4').trigger("pause").prop("currentTime",0);
+                $('#sound5').trigger("pause").prop("currentTime",0);
+            })
+            $('#b3').click(function(){
+                $('#b3').effect("slide",200);
+                $('.f3').show();
+                $('.f2').hide();
+                $('.f1').hide();
+                $('.f4').hide();
+                $('.f5').hide();
+                $('#sound3').trigger("play");
+                $('#sound2').trigger("pause").prop("currentTime",0);
+                $('#sound1').trigger("pause").prop("currentTime",0);
+                $('#sound4').trigger("pause").prop("currentTime",0);
+                $('#sound5').trigger("pause").prop("currentTime",0);
+            })
+            $('#b4').click(function(){
+                $('#b4').effect("shake",200);
+                $('.f4').show();
+                $('.f2').hide();
+                $('.f3').hide();
+                $('.f1').hide();
+                $('.f5').hide();
+                $('#sound4').trigger("play");
+                $('#sound2').trigger("pause").prop("currentTime",0);
+                $('#sound3').trigger("pause").prop("currentTime",0);
+                $('#sound1').trigger("pause").prop("currentTime",0);
+                $('#sound5').trigger("pause").prop("currentTime",0);
+            })
+            $('#b5').click(function(){
+                $('#b5').effect("pulsate", {times: 3}, 500);
+                $('.f5').show();
+                $('.f2').hide();
+                $('.f3').hide();
+                $('.f4').hide();
+                $('.f1').hide();
+                $('#sound5').trigger("play");
+                $('#sound2').trigger("pause").prop("currentTime",0);
+                $('#sound3').trigger("pause").prop("currentTime",0);
+                $('#sound4').trigger("pause").prop("currentTime",0);
+                $('#sound1').trigger("pause").prop("currentTime",0);
+            })
+        </script>
+    </body>
+</html>

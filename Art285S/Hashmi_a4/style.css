@@ -1,0 +1,132 @@
+body{
+    background-color: black;
+}
+
+#container{
+    height: 540px;
+    width: 960px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    margin: 20px;
+}
+
+#panel1{
+    transition: 3s;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel1:hover{
+    opacity:1;
+}
+
+#panel2{
+    transition: 3s;
+    position: absolute;
+    left: 75px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel2:hover{
+    opacity:1;
+}
+
+#panel3{
+    transition: 3s;
+    position: absolute;
+    left: 135px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel3:hover{
+    opacity:1;
+}
+
+#panel4{
+    transition: 3s;
+    position: absolute;
+    left: 170px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel4:hover{
+    opacity:1;
+}
+
+#panel5{
+    transition: 3s;
+    position: absolute;
+    left: 290px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel5:hover{
+    opacity:1;
+}
+
+#panel6{
+    transition: 3s;
+    position: absolute;
+    left: 365px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel6:hover{
+    opacity:1;
+}
+
+#panel7{
+    transition: 3s;
+    position: absolute;
+    left: 390px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel7:hover{
+    opacity:1;
+}
+
+#panel8{
+    transition: 3s;
+    position: absolute;
+    left: 510px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel8:hover{
+    opacity:1;
+}
+
+#panel9{
+    transition: 3s;
+    position: absolute;
+    left: 644px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel9:hover{
+    opacity:1;
+}
+
+#panel10{
+    transition: 3s;
+    position: absolute;
+    left: 900px;
+    top: 0px;
+    opacity:.01; 
+}
+
+#panel10:hover{
+    opacity:1;
+}

@@ -1,0 +1,207 @@
+body{
+    background-color: #000000;
+}
+
+.wapper{
+    background-color: #000000;
+    width:1500px;
+    border: 50px #ffffff solid;
+    padding: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.banner{
+    background-color:#000000;
+    width:1400px;
+    height:auto;
+    border: 10px #ffffff solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.content{
+    background-color:rgb(0, 0, 0);
+    width: 1100px;
+    border: 5px rgb(255, 255, 255) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+}
+.button{
+    background-color:rgb(0, 0, 0);
+    width: 1400px;
+    height: auto;
+    border: 0px rgb(255, 255, 255) solid;
+    padding: 0px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.bannertwo{
+    background-color:#000000;
+    width:1400px;
+    height:900px;
+    border: 10px rgb(13, 205, 48) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.bannerthree{
+    background-color:#000000;
+    width:1400px;
+    height:900px;
+    border: 10px rgb(246, 38, 38) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.bannerfour{
+    background-color:#000000;
+    width:1400px;
+    height:900px;
+    border: 10px rgb(231, 242, 71) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.bannerfive{
+    background-color:#000000;
+    width:1400px;
+    height:900px;
+    border: 10px rgb(71, 225, 242) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.bannersix{
+    background-color:#000000;
+    width:1400px;
+    height:900px;
+    border: 10px rgb(240, 18, 178) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.bannerseven{
+    background-color:#000000;
+    width:1400px;
+    height:900px;
+    border: 10px rgb(62, 18, 240) solid;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.contenttwo{
+    background-color:rgb(0, 0, 0);
+    width: 710px;
+    height: auto;
+    border: 5px rgb(255, 255, 255) solid;
+    padding: 20px;
+    margin-left: 600px;
+    position: relative;
+    text-wrap: wrap;
+}
+.info{
+    background-color:rgb(0, 0, 0);
+    width: 710px;
+    height: auto;
+    border: 5px rgb(255, 255, 255) solid;
+    padding: 20px;
+    margin-left: 600px;
+    margin-top: 50px;
+    position: relative;
+    text-wrap: wrap; 
+}
+h1{
+    font-family: "blambot-pro", sans-serif;
+    color: rgb(255, 255, 255);
+    font-size: 80px;
+    font-weight: 700;
+    font-style: normal;
+    text-align: center;
+    margin: 0%;
+    margin-left: 3%;
+}
+h2{
+    font-family: "palatino-linotype", sans-serif;;
+    color: rgb(255, 255, 255);
+    font-size: 80px;
+    font-weight: 700;
+    font-style: normal;
+    text-align: center;
+    margin: 0%;
+    margin-left: 3%;
+}
+p{
+    font-family: "palatino-linotype", sans-serif;;
+    color: rgb(255, 255, 255);
+    font-size: 35px;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    margin: 0%;
+    margin-left: 3%;
+}
+.main{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 35%;
+    height: auto;
+}
+.side{
+    position: absolute;
+    margin-left: 50px;
+    margin-top: 40px;
+    width: 35%;
+    height: auto;
+}
+h3{
+    font-family: "blambot-pro", sans-serif;
+    color: #ffffff;
+    font-size: 60px;
+    font-weight: 700;
+    font-style: normal;
+    text-align: center;
+    text-align: center;
+}
+h4{
+    font-family: "blambot-pro", sans-serif;
+    color: rgb(255, 255, 255);
+    font-size: 60px;
+    font-weight: 700;
+    font-style: normal;
+    text-align: center;
+    margin-left: 1%;
+}
+#next{
+    margin-left: 470px;
+    width: 200px;
+    height: 90px;
+    padding: auto;
+    transition: .3s;
+    display: inline-block;
+}
+
+#back{
+    margin-right: 470px;
+    width: 200px;
+    height: 90px;
+    padding: auto;
+    transition: .3;
+    display: inline-block;
+}

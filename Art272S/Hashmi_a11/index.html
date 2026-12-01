@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Lovecraft Hunt</title>
+
+<link href="style.css" rel="stylesheet" type="text/css" />
+
+<link rel="preconnect" href="https://fonts.adobe.com/">
+<link rel="preconnect" href="https://fonts.google.com/" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/bnk1bcm.css">
+
+
+</head>
+
+<body>
+
+<div id="container" onmousedown="document.getElementById('sound').play();"> <audio id="sound"><source src="audio/click.mp3" type="audio/mp3"></audio>
+
+<img src="img/obj1.png" id="object1" onmousedown="document.getElementById('sound1').play();" onclick="clickCounter()"> <audio id="sound1"><source src="audio/aud1.mp3" type="audio/mp3"></audio>
+
+<img src="img/obj2.png" id="object2" onmousedown="document.getElementById('sound2').play();" onclick="clickCounter()"> <audio id="sound2"><source src="audio/aud2.mp3" type="audio/mp3"></audio>
+
+<img src="img/obj3.png" id="object3" onmousedown="document.getElementById('sound3').play();" onclick="clickCounter()"> <audio id="sound3"><source src="audio/aud3.mp3" type="audio/mp3"></audio></div>
+
+<div id="score" onclick="clearCounter()" onclick="clickCounter()"> <h3>Photograph the monsters. Click Here to Start.</h3> <h2>REWARD: $<span id="result"></span></h2></div>
+
+<script>
+
+function clearCounter() {
+
+localStorage.clear();
+
+localStorage.clickcount = 0;
+
+document.getElementById("result").innerHTML = localStorage.clickcount;
+
+document.getElementById("object1").style.WebkitAnimationPlayState = "running";
+
+document.getElementById("object2").style.WebkitAnimationPlayState = "running";
+
+document.getElementById("object3").style.WebkitAnimationPlayState = "running";
+
+}
+
+function clickCounter() {
+
+ if (typeof(Storage) !== "undefined") {
+
+  if (localStorage.clickcount) {
+
+   localStorage.clickcount = Number(localStorage.clickcount)+50;
+
+  }
+
+  document.getElementById("result").innerHTML = localStorage.clickcount;
+
+ }
+
+}
+
+</script>
+
+</body>
+
+</html>

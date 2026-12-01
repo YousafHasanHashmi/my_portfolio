@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Emotional Audio Visualizer</title>
+        <link rel="stylesheet" href="style.css" type="text/css">
+        <link rel="preconnect" href="https://fonts.adobe.com/">
+        <link rel="preconnect" href="https://fonts.google.com/" crossorigin>
+        <link rel="stylesheet" href="https://use.typekit.net/bnk1bcm.css">
+    </head>
+
+    <body>
+        <div id="content">
+            <input type="file" id="thefile" accept="audio/*"/>
+            <canvas id="canvas"></canvas>
+            <img src="img/Music.gif" id="Man">
+            <img src="img/Eye.gif" id="Eye">
+            <audio id="audio" controls></audio>
+            <button id="newColor">Change Color</button>
+            <button id="white">Back to White</button>
+            <button id="random">Random Color</button>
+            <h1>Emotions Through Music</h1>
+        </div>
+
+   <script>
+        window.onload = function() {
+            const file = document.getElementById("thefile");
+            const audio = document.getElementById("audio");
+            const Btn = document.getElementById("newColor");
+            const BtnW = document.getElementById("white");
+            const BtnR = document.getElementById("random");
+
+            // Sets Colors
+            let colors = [
+                "255,0,220",      // pink
+                "255,0,0",      // red
+                "255,115,0",     // orange
+                "255,250,0",      // yellow
+                "0,255,0",      // green
+                "0,225,255",      // cyan
+                "125,0,255",       // purple
+                "255,255,255",      // white
+            ];
+
+            // Sets the bar to white by defualt
+            let colorIndex = 7;
+
+            // Changes colors in order
+            Btn.onclick = () => {
+                colorIndex = (colorIndex + 1) % 7;
+            };
+
+            // Changes back to white
+            BtnW.onclick = () => {
+                colorIndex = 7;
+            }
+
+            // Changes colors randomly
+            BtnR.onclick = () => {
+                colorIndex = Math.floor((Math.random() * colors.length) + 1) % 7;
+            }
+            
+            file.onchange = function() {
+
+                var files = this.files;
+                audio.src = URL.createObjectURL(files[0]);
+                
+                audio.load();
+                audio.play();
+                
+                var context = new AudioContext();
+                var src = context.createMediaElementSource(audio);
+                var analyser = context.createAnalyser();
+
+                var canvas = document.getElementById("canvas");
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                var ctx = canvas.getContext("2d");
+
+                src.connect(analyser);
+                analyser.connect(context.destination);
+
+                analyser.fftSize = 128;
+
+                var bufferLength = analyser.frequencyBinCount;
+                var dataArray = new Uint8Array(bufferLength);
+
+                var centerX = canvas.width / 2;
+                var centerY = canvas.height / 2;
+                var radius = 20;
+
+                function renderFrame() {
+                    requestAnimationFrame(renderFrame);
+                    analyser.getByteFrequencyData(dataArray);
+
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+
+                    for (var i = 0; i < bufferLength; i++) {
+
+                        // Bar Height
+                        var barHeight = dataArray[i] * 2.5;
+                        // Bar Angle
+                        var angle = ((i / bufferLength) * Math.PI * 2.9);
+
+                        // Save the context state
+                        ctx.save();
+
+                        // Translate to center and rotate
+                        ctx.translate(centerX, centerY);
+                        ctx.rotate(angle);
+
+                        ctx.fillStyle = "rgba(" + colors[colorIndex] + ",0.5)";;
+
+                        // Calculates the bars length
+                        var barLength = barHeight - (255 - i);
+                        if (barLength < 0) {
+                            barLength = 10;
+                        }
+
+                        // Draw the bar
+                        ctx.fillRect(radius, -20, barLength, 20);
+
+                        // Restore context
+                        ctx.restore();
+                    }
+                }
+
+                renderFrame();
+
+            };
+        };
+    </script>
+</body>

@@ -1,0 +1,187 @@
+* {
+    box-sizing: border-box;
+}
+body{
+    background-color: #a99;
+}
+#wrapper{
+    width: auto;
+    height: auto;
+}
+#banner{
+    position: absolute;
+    top: -10px;
+    left: 960px;
+    padding: 0px 10px;
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 40px;
+}
+#device{
+    background-image: url("img/DeviceTwo.png");
+    background-repeat: no-repeat;
+    width: 500px;
+    height: 493px;
+    position: absolute;
+}
+#b1{
+    position: absolute;
+    top: 20px;
+    left: 187px;
+    animation-name: key1;
+    animation-play-state: running;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+#b2{
+    position: absolute;
+    top: 67px;
+    left: 32px;
+    animation-name: key2;
+    animation-play-state: running;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+}
+#b3{
+    position: absolute;
+    top: 20px;
+    left: 465px;
+    animation-name: key3;
+    animation-play-state: running;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+}
+#b4{
+    position: absolute;
+    top: 33px;
+    left: 685px;
+    animation-name: key4;
+    animation-play-state: running;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+}
+#b5{
+    position: absolute;
+    top: 231px;
+    left: 251px;
+    animation-name: key5;
+    animation-play-state: running;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+}
+.f1{
+    position: absolute;
+    width: 360px;
+    height: auto;
+    top: 200px;
+    left: 950px;
+    border: 1px solid black;
+    background-color: #ffc8ae;
+    padding: 20px;
+    display: none;
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 25px;
+    filter: blur(0.7px) sepia(100%) drop-shadow(8px 8px 10px #ffc8ae);
+}
+.f2{
+    position: absolute;
+    width: 360px;
+    height: auto;
+    top: 200px;
+    left: 950px;
+    border: 1px solid black;
+    background-color: #ffc8ae;
+    padding: 20px;
+    display: none;
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 25px;
+    filter: blur(0.7px) sepia(100%) drop-shadow(8px 8px 10px #ffc8ae);
+}
+.f3{
+    position: absolute;
+    width: 360px;
+    height: auto;
+    top: 200px;
+    left: 950px;
+    border: 1px solid black;
+    background-color: #ffc8ae;
+    padding: 20px;
+    display: none;
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 25px;
+    filter: blur(0.7px) sepia(100%) drop-shadow(8px 8px 10px #ffc8ae);
+}
+.f4{
+    position: absolute;
+    width: 360px;
+    height: auto;
+    top: 200px;
+    left: 950px;
+    border: 1px solid black;
+    background-color: #ffc8ae;
+    padding: 20px;
+    display: none;
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 25px;
+    filter: blur(0.7px) sepia(100%) drop-shadow(8px 8px 10px #ffc8ae);
+}
+.f5{
+    position: absolute;
+    width: 360px;
+    height: auto;
+    top: 200px;
+    left: 950px;
+    border: 1px solid black;
+    background-color: #ffc8ae;
+    padding: 20px;
+    display: none;
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 25px;
+    filter: blur(0.7px) sepia(100%) drop-shadow(8px 8px 10px #ffc8ae);
+}
+h2{
+    font-family: "filmotype-maxwell", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 25px;
+}
+@keyframes key1{
+    0%{transform: rotate(0deg);}
+    50%{transform: rotate(360deg);}
+    100%{transform: rotate(0deg);}
+}
+@keyframes key2{
+    0%{transform: scale(1);}
+    50%{transform: scale(1.3);}
+    100%{transform: scale(1);}
+}
+@keyframes key3{
+    0%{transform: translate(0,0);}
+    25%{transform: translate(0,5px);}
+    50%{transform: translate(0,0);}
+    75%{transform: translate(0,-5px);}
+    100%{transform: translate(0,0);}
+}
+@keyframes key4{
+    0%{transform: translate(0,0);}
+    50%{transform: translate(0px,-30px);}
+    100%{transform: translate(0,0);}
+}
+@keyframes key5{
+    0%{transform: translate(0,0);}
+    25%{transform: translate(5px,0);}
+    50%{transform: translate(0,0);}
+    75%{transform: translate(-5px,0);}
+    100%{transform: translate(0,0);}
+}

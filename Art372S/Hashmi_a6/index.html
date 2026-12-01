@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Catch the ED's</title>
+        <link rel="stylesheet" href="style.css" type="text/css">
+        <link rel="preconnect" href="https://fonts.adobe.com/">
+        <link rel="preconnect" href="https://fonts.google.com/" crossorigin>
+        <link rel="stylesheet" href="https://use.typekit.net/bnk1bcm.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"> </script>
+        <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js"> </script>
+    </head>
+    <body>
+        <div id="difficulty">
+            <h2>Select Difficulty</h2>
+            <button id="easy">Easy</button>
+            <button id="medium">Medium</button>
+            <button id="hard">Hard</button>
+        </div>
+        <div id="gameboard">
+            <audio id="sound"><source src="audio/click.mp3"></audio>
+            <img src="img/1.png" id="object1">
+            <audio id="sound1"><source src="audio/Creature3mm.mp3" type="audio/mp3"></audio>
+            <img src="img/2.png" id="object2">
+            <audio id="sound2"><source src="audio/Creature1.mp3" type="audio/mp3"></audio>
+            <img src="img/3.png" id="object3">
+            <audio id="sound3"><source src="audio/Creature2.mp3" type="audio/mp3"></audio>
+            <img src="img/Fake1.png" id="fake1">
+            <img src="img/Fake2.png" id="fake2">
+            <img src="img/Fake3.png" id="fake3">
+            <audio id="fake"><source src="audio/Fake.wav" type="audio/wav"></audio>
+            <img src="img/4.png" id="boxes">
+            <div id="winscreen">Game Over! You Win!</div>
+            <div id="endscreen">Game Over! You Lose!</div>
+        </div>
+        <div id="score">
+            <h3>Catch the ED's and avoid the fake one's. Click here to start</h3>
+            <h2>REWARD:&nbsp;<span id="results"></span>points</h2>
+            <h2>TARGET: <span id="target">00</span> POINTS</h2>
+        </div>
+        <div id="countdown">:<span id="timer">00</span></div>
+        <div id="pause">Pause</div>
+        <div id="resume">Resume</div>
+        <script>
+            $(document).ready(function () {
+                // Game variables
+                let points = 0;
+                let targetPoints = 100;
+                let timeInSeconds = 60;
+                let timerInterval = null;
+                let gameRunning = false;
+                let gamePaused = false;
+                // Creature information
+                const creatures = [
+                    { id: "#object1", sound: "#sound1", points: 5, speed: "6s"  },
+                    { id: "#object2", sound: "#sound2", points: 5, speed: "7s"  },
+                    { id: "#object3", sound: "#sound3", points: 10, speed: "8s"  }
+                ];
+                // Fake creature information
+                const fakeCreatures = [
+                    { id: "#fake1", sound: "#fake", speed: "3s"  },
+                    { id: "#fake2", sound: "#fake", speed: "4s"  },
+                    { id: "#fake3", sound: "#fake", speed: "5s"  }
+                ];
+                // Difficulty settings
+                const difficulties = {
+                    easy: {
+                        target: 100,
+                        time: 60,
+                        speed: "slow",
+                        fakeCount: 1
+                    },
+                    medium: {
+                        target: 200,
+                        time: 60,
+                        speed: "normal",
+                        fakeCount: 3
+                    },
+                    hard: {
+                        target: 200,
+                        time: 60,
+                        speed: "fast",
+                        fakeCount: 3
+                    }
+                };
+                // Current difficulty
+                let currentDifficulty = difficulties.medium;
+                // Select Easy mode
+                $("#easy").on("click", function () {
+                    if (gameRunning) return;
+                    currentDifficulty = difficulties.easy;
+                    $("#target").text(currentDifficulty.target);
+                    $("#difficulty button").css("background", "");
+                    $(this).css("background", "lightgreen");
+                });
+                // Select Medium mode
+                $("#medium").on("click", function () {
+                    if (gameRunning) return;
+                    currentDifficulty = difficulties.medium;
+                    $("#target").text(currentDifficulty.target);
+                    $("#difficulty button").css("background", "");
+                    $(this).css("background", "lightgreen");
+                });
+                // Select Hard mode
+                $("#hard").on("click", function () {
+                    if (gameRunning) return;
+                    currentDifficulty = difficulties.hard;
+                    $("#target").text(currentDifficulty.target);
+                    $("#difficulty button").css("background", "");
+                    $(this).css("background", "lightgreen");
+                });
+                function restartAnimation(selector, speed) {
+                    $(selector).each(function () {
+                        this.style.animation = "none";
+                        // Reset the animation
+                        void this.offsetWidth;
+                        // Restore the CSS animation and set its speed
+                        this.style.animation = "";
+                        this.style.animationDuration = speed;
+                        this.style.animationPlayState = "running";
+                    });
+                }
+                // Start the game
+                $("#score").on("click", function () {
+                    if (gameRunning) {
+                        return;
+                    }
+                    // Reset score
+                    points = 0;
+                    // Load difficulty settings
+                    targetPoints = currentDifficulty.target;
+                    timeInSeconds = currentDifficulty.time;
+                    $("#results").text(points);
+                    $("#target").text(targetPoints);
+                    $("#timer").text(timeInSeconds);
+                    $("#endscreen").hide();
+                    // Set creature movement speed
+                    let speed;
+                    if (currentDifficulty.speed === "slow") {
+                        speed = "8s";
+                    }
+                    else if (currentDifficulty.speed === "normal") {
+                        speed = "6s";
+                    }
+                    else if (currentDifficulty.speed === "fast"){
+                        speed = "4s";
+                    }
+                    creatures.forEach(function (creature) {
+                        $(creature.id).css({
+                            "animation-play-state": "running",
+                            "animation-duration": speed
+                        });
+                        restartAnimation(creature.id, creature.speed);
+                    });
+                    // Show the correct number of fake creatures
+                    fakeCreatures.forEach(function (fake, index) {
+                        if (index < currentDifficulty.fakeCount) {
+                            $(fake.id).show().css({
+                                "animation-play-state": "running",
+                                "animation-duration": speed
+                            });
+                            restartAnimation(fake.id, fake.speed);
+                        }
+                        else {
+                            $(fake.id).hide();
+                        }
+                    });
+                    gameRunning = true;
+                    gamePaused = false;
+                    clearInterval(timerInterval);
+                    timerInterval = setInterval(updateTimer, 1000);
+                });
+                // Play sounds when creatures are clicked
+                creatures.forEach(function (creature) {
+                    $(creature.id).on("mousedown", function () {
+                        if (!gameRunning || gamePaused) {
+                            return;
+                        }
+                        $(creature.sound).get(0).currentTime = 0;
+                        $(creature.sound).get(0).play();
+                    });
+                    // Increase score when creature is clicked
+                    $(creature.id).on("click", function () {
+                        if (!gameRunning || gamePaused) {
+                            return;
+                        }
+                        points += creature.points;
+                        $("#results").text(points);
+                        // Check if player reached target score
+                        if (points >= targetPoints) {
+                            winGame();
+                        }
+                    });
+                });
+                // Fake creature click events
+                fakeCreatures.forEach(function (fake) {
+                    $(fake.id).on("click", function () {
+                        if (!gameRunning || gamePaused) {
+                            return;
+                        }
+                        $(fake.sound).get(0).currentTime = 0;
+                        $(fake.sound).get(0).play();
+                        endGame();
+                        $("#endscreen");
+                    });
+                });
+                // Play background click sound
+                $("#gameboard").on("mousedown", function (event) {
+                    if (event.target.id === "gameboard") {
+                        $("#sound").get(0).currentTime = 0;
+                        $("#sound").get(0).play();
+                    }
+                });
+                // Update countdown
+                function updateTimer() {
+                    timeInSeconds--;
+                    $("#timer").text(timeInSeconds);
+                        if (timeInSeconds <= 0) {
+                            if (points >= targetPoints) {
+                                winGame();
+                        } else {
+                                endGame();
+                        }
+                    }
+                }
+                // Pause game
+                $("#pause").on("click", function () {
+                    if (!gameRunning || gamePaused) {
+                        return;
+                    }
+                    clearInterval(timerInterval);
+                    creatures.forEach(function (creature) {
+                        $(creature.id).css(
+                            "animation-play-state", "paused"
+                        );
+                    });
+                    fakeCreatures.forEach(function (fake) {
+                        $(fake.id).css(
+                            "animation-play-state", "paused"
+                        );
+                    });
+                    gamePaused = true;
+                });
+                // Resume game
+                $("#resume").on("click", function () {
+                    if (!gameRunning || !gamePaused) {
+                        return;
+                    }
+                    creatures.forEach(function (creature) {
+                        $(creature.id).css(
+                            "animation-play-state", "running"
+                        );
+                    });
+                    gamePaused = false;
+                    timerInterval = setInterval(updateTimer, 1000);
+                });
+                // End game
+                function endGame() {
+                    clearInterval(timerInterval);
+                    creatures.forEach(function (creature) {
+                        $(creature.id).css(
+                            "animation-play-state", "paused"
+                        );
+                    });
+                    fakeCreatures.forEach(function (fake) {
+                        $(fake.id).css(
+                            "animation-play-state", "paused"
+                        );
+                    });
+                    gameRunning = false;
+                    gamePaused = false;
+                    $("#endscreen").show();
+                }
+                // Win game
+                function winGame() {
+                    clearInterval(timerInterval);
+                    creatures.forEach(function (creature) {
+                        $(creature.id).css(
+                            "animation-play-state", "paused"
+                        );
+                    });
+                    fakeCreatures.forEach(function (fake) {
+                        $(fake.id).css(
+                            "animation-play-state", "paused"
+                        );
+                    });
+                    gameRunning = false;
+                    gamePaused = false;
+                    $("#winscreen").show();
+                }
+            });
+        </script>
+    </body>
+</html>

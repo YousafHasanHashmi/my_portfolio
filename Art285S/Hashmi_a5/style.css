@@ -1,0 +1,25 @@
+body {
+    background: #0b0b0d;
+    overflow: hidden;
+}
+
+#gameStatus {
+    margin: 1%;
+    top: 5%;
+    font-family: "westsac", sans-serif;
+    color: lightgray;
+    font-size: clamp(1rem, 2vw, 2rem);
+    text-align: center;
+    overflow: hidden;
+}
+
+h1{
+    margin: 1%;
+    top: 5%;
+    font-family: "westsac", sans-serif;
+    color: lightgray;
+    font-size: clamp(1rem, 2vw, 2rem);
+    text-align: center;
+    overflow: hidden;  
+}
+

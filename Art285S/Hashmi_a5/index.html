@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovecraftian Audio Game</title>
+<link href="style.css" rel="stylesheet" type="text/css" />
+<link rel="preconnect" href="https://fonts.adobe.com/">
+<link rel="preconnect" href="https://fonts.google.com/" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/bnk1bcm.css">
+</head>
+<body>
+
+ <div id="gameStatus">Click to start</div>
+
+ <h1>Get the goal before Haster! Avoid the Great One!</h1>
+
+ <audio id="youWin"><source src="audio/fanfare.mp3"></audio>
+
+ <audio id="foeWins"><source src="audio/loser.mp3"></audio>
+
+ <audio id="creepWins"><source src="audio/defeat.mp3"></audio>
+
+ <canvas id="canvas"></canvas>
+
+
+
+ <script>
+
+
+ // Set up the canvas
+
+  const canvas = document.getElementById('canvas');
+
+  const ctx = canvas.getContext('2d');
+
+   
+
+  // Resize canvas to fit the window
+
+  canvas.width = window.innerWidth;
+
+  canvas.height = window.innerHeight;
+
+   
+
+
+ function degToRad(d) {
+
+ return d * Math.PI / 180;
+
+}
+
+
+// 1 = top (-90°), 2 = -54°, ... , 9 = 198°, 0 = -126°.
+
+function spokeToAngle(spoke) {
+
+ const angleDeg = -90 + (spoke - 1) * 36;
+
+ return degToRad(angleDeg);
+
+}
+
+
+function drawSpokeCircle(cx, cy, spoke, ring, radius, fillStyle) {
+
+ const a = spokeToAngle(spoke);
+
+ const dist = ring * 20 + 50; // add base offset
+
+ const x = cx + dist * Math.cos(a);
+
+ const y = cy + dist * Math.sin(a);
+
+
+ ctx.beginPath();
+
+ ctx.fillStyle = fillStyle;
+
+ ctx.ellipse(x, y, radius, radius, 0, 0, Math.PI * 2);
+
+ ctx.fill();
+
+}
+
+
+function draw() {
+
+ const cx = canvas.width / 2;
+
+ const cy = canvas.height / 2;
+
+
+ ctx.fillStyle = 'black';
+
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+
+ // Color intensity: closer = brighter, farther = dimmer
+
+ // Adjust divisor to fit your scale (larger = slower fade)
+
+ const rCol = Math.max(0, 255 - goalRing * 2);
+
+ const gCol = Math.max(0, 255 - foeRing * 2);
+
+ const bCol = Math.max(0, 255 - creepRing * 2);
+
+
+ // Optional: draw center dot
+
+ ctx.beginPath();
+
+ ctx.fillStyle = '#888';
+
+ ctx.ellipse(cx, cy, 9, 9, 0, 0, Math.PI * 2);
+
+ ctx.fill();
+
+
+ // Draw three circles
+
+ drawSpokeCircle(cx, cy, goalSpoke, goalRing, 30, `rgb(0, ${gCol}, 128)`);
+
+ drawSpokeCircle(cx, cy, foeSpoke,  foeRing,  25, `rgb(${rCol}, 128, 0)`);
+
+ drawSpokeCircle(cx, cy, creepSpoke, creepRing, 20, `rgb(128, 0, ${bCol})`);
+
+
+ requestAnimationFrame(draw);
+
+}
+// Declare general variables
+let moveCount = 0;
+let pressed = false;
+// Declare audio file arrays
+const goalSounds = [];
+const foeSounds = [];
+const creepSounds = [];
+// Load 30 audio file into arrays, 10 for each category (goal, foe, creep)
+for (let i = 0; i < 10; i++) {
+goalSounds.push(new Audio(`audio/goal${i}.mp3`));
+foeSounds.push(new Audio(`audio/foe${i}.mp3`));
+creepSounds.push(new Audio(`audio/creep${i}.mp3`));
+}
+// Game start position variables
+let goalRing = 9;
+let goalSpoke = Math.floor(Math.random() * 10);
+let foeRing = 1;
+let foeSpoke = Math.floor(Math.random() * 10);
+let creepRing = 9;
+let creepSpoke = Math.floor(Math.random() * 10);
+// Handle key presses
+const keys = {ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false
+};
+// Play sounds based on spoke values, adjusting volume by ring values
+function playSounds() {
+// Set all sounds to play from the beginning and pause them
+goalSounds.forEach(audio => { audio.pause(); audio.currentTime = 0; });
+foeSounds.forEach(audio => { audio.pause(); audio.currentTime = 0; });
+creepSounds.forEach(audio => { audio.pause(); audio.currentTime = 0; });
+// Select sound file based on spoke number (0-9)
+const goalSound = goalSounds[goalSpoke];
+const foeSound = foeSounds[foeSpoke];
+const creepSound = creepSounds[creepSpoke];
+// Set volume as 10 minus the ring number, keep that number between 0 and 1
+goalSound.volume = Math.max(0, Math.min(1, (10-goalRing) * 0.1));
+foeSound.volume = Math.max(0, Math.min(1, (10-foeRing) * 0.1));
+creepSound.volume = Math.max(0, Math.min(1, (10-creepRing) * 0.1));
+// Play selected sounds. First goal, then foe a second later, then creep a second later
+goalSound.play();
+setTimeout(function() {
+foeSound.play();
+}, 1000);
+setTimeout(function() {
+creepSound.play();
+}, 2000);
+}
+// Movement and foe logic
+function moveFoe() {
+// Foe moves towards the goal. First by spoke, then by ring
+if (foeSpoke > goalSpoke) {
+foeSpoke--;
+} else if (foeSpoke < goalSpoke) {
+foeSpoke++;
+} else if (foeRing > goalRing) {
+foeRing--;
+} else if (foeRing < goalRing) {
+foeRing++;
+}
+// If the foe gets the goal, the player loses
+if (foeSpoke === goalSpoke && foeRing === goalRing) {
+console.log("Foe reaches goal, player Loses!");
+document.getElementById('foeWins').play();
+throw new Error("Stop script");
+}
+}
+function moveCreep() {
+// Creep moves toward the back of the player
+if (creepSpoke < 6) {
+creepSpoke ++;
+}
+if (creepSpoke > 6) {
+creepSpoke --;
+}
+//When behind the player, creep creeps up twice.
+if (creepSpoke === 6) {
+creepRing--; creepRing--;
+console.log("Creeping up on you!");
+}
+// If the creep reaches the player, the player loses
+if (creepRing === 0) {
+console.log("Creep Got you. Player loses!");
+document.getElementById('creepWins').play();
+throw new Error("Stop script");
+}
+}
+// Handle player movement and key interactions
+window.addEventListener('keydown', function (event) {
+if (pressed) return;
+pressed = true;
+if (keys.hasOwnProperty(event.key)) keys[event.key] = true;
+if (keys.ArrowRight) {
+// Rotate all elements counter-clockwise
+goalSpoke--;
+foeSpoke--;
+creepSpoke--;
+}
+if (keys.ArrowLeft) {
+// Rotate all elements clockwise
+goalSpoke++;
+foeSpoke++;
+creepSpoke++;
+}
+if (keys.ArrowUp) {
+// If the goal is in front, move it one ring closer
+// If the goal is on the side, move it by one spoke
+// If the goal is behind, move it one ring away
+if (goalSpoke < 3){
+goalRing --;
+} else
+if ((goalSpoke > 2)&&(goalSpoke < 5)) {
+goalSpoke ++;
+} else
+if ((goalSpoke > 4)&&(goalSpoke < 8)) {
+goalRing ++;
+} else
+if (goalSpoke > 7){
+goalSpoke --;
+}
+// If the foe is in front, move it one ring closer
+// If the foe is on the side, move it by one spoke
+// If the foe is behind, move it one ring away
+if (foeSpoke < 3){
+foeRing --;
+} else
+if ((foeSpoke > 2)&&(foeSpoke < 5)) {
+foeSpoke ++;
+} else
+if ((foeSpoke > 4)&&(foeSpoke < 8)) {
+foeRing ++;
+} else
+if (foeSpoke > 7){
+foeSpoke --;
+}
+// If the creep is in front, move it one ring closer
+// If the creep is on the side, move it by one spoke
+// If the creep is behind, move it one ring away
+if (creepSpoke < 3){
+creepRing --;
+} else
+if ((creepSpoke > 2)&&(creepSpoke < 5)) {
+creepSpoke ++;
+} else
+if ((creepSpoke > 4)&&(creepSpoke < 8)) {
+creepRing ++;
+} else
+if (creepSpoke > 7){
+creepSpoke --;
+}
+// move npc characters and increase the round count by one
+moveFoe();
+moveCreep();
+moveCount ++;
+}
+if (keys.ArrowDown) {
+// moving backwards is the opposite of moving forward
+if (goalSpoke < 3){
+goalRing ++;
+} else
+if ((goalSpoke > 2)&&(goalSpoke < 5)) {
+goalSpoke --;
+} else
+if ((goalSpoke > 4)&&(goalSpoke < 8)) {
+goalRing --;
+} else
+if (goalSpoke > 7){
+goalSpoke ++;
+}
+if (foeSpoke < 3){
+foeRing ++;
+} else
+if ((foeSpoke > 2)&&(foeSpoke < 5)) {
+foeSpoke --;
+} else
+if ((foeSpoke > 4)&&(foeSpoke < 8)) {
+foeRing --;
+} else
+if (foeSpoke > 7){
+foeSpoke ++;
+}
+if (creepSpoke < 3){
+creepRing ++;
+} else
+if ((creepSpoke > 2)&&(creepSpoke < 5)) {
+creepSpoke --;
+} else
+if ((creepSpoke > 4)&&(creepSpoke < 8)) {
+creepRing --;
+} else
+if (creepSpoke > 7){
+creepSpoke ++;
+}
+}
+// Adjust spoke values to stay within range (0-9)
+goalSpoke = (goalSpoke % 10 + 10) % 10;
+foeSpoke = (foeSpoke % 10 + 10) % 10;
+creepSpoke = (creepSpoke % 10 + 10) % 10;
+// If the player reaches the goal, they win
+if (goalRing < 1) {console.log('You Win!!');
+document.getElementById('youWin').play();
+throw new Error("Stop script");
+}
+// Prevent negative values
+if (foeRing < 0) {foeRing = 1;}
+if (creepRing < 0) {creepRing = 1;}
+// Play the sounds using a function
+playSounds();
+// output the variables in the console
+console.log(`Move count: ${moveCount}`);
+console.log(`Goal Ring: ${goalRing}, Goal Spoke: ${goalSpoke}`);
+console.log(`Foe Ring: ${foeRing}, Foe Spoke: ${foeSpoke}`);
+console.log(`Creep Ring: ${creepRing}, Creep Spoke: ${creepSpoke}`);
+draw();
+});
+// check if a key has been released and change variable 'pressed' to false
+window.addEventListener('keyup', function (event) {
+pressed = false;
+if (keys.hasOwnProperty(event.key)) keys[event.key] = false;
+});
+</script>
+</body>
+</html>
