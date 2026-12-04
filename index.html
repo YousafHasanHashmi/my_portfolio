@@ -46,7 +46,6 @@
         </div>
         <!-- GAMES PAGE -->
         <div class="wrapper page" id ="gameWrapper">
-            <p>E to go back</p>
             <div class="banner page" id = "gameBanner">
                 <h1>Game</h1>
             </div>
@@ -145,34 +144,38 @@
             <div class="content page" id="artPage">
                 <h2>Here are some 3D models and animation that I have mainly done for a 3D animation class, interactive projects or game projects.</h2>
                 <br>
-                <iframe src="img/Rubble.png"></iframe>
+                <div class="sketchfab-embed-wrapper"> 
+                    <iframe title="Rubble3" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/fbfcad318c324fef8866d2210d6e9753/embed"></iframe>
+                </div>
                 <br>
                 <p>For Glory for Goblins I made some rubble after a house gets burned down by the goblins.</p>
                 <br>
-                <iframe src="img/Lizard.png"></iframe>
+                <div class="sketchfab-embed-wrapper"> 
+                    <iframe title="Lizard" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/c173ee776def42baae6906b652469f34/embed"> </iframe>
+                </div>
                 <br>
                 <p>Here is a lizard I made for a 3D animation class I took. In which I did the UV texture for it.</p>
                 <br>
-                <iframe src="video/Idle.mp4" class ="artVideo" id="BallerI"></iframe>
-                <iframe src="video/Jump.mp4" class ="artVideo" id="BallerJ"></iframe>
-                <iframe src="video/Slap.mp4" class ="artVideo" id="BallerA"></iframe>
-                <iframe src="video/Walk.mp4" class ="artVideo" id="BallerW"></iframe>
-                <button id="next">next</button>
+                <div class="sketchfab-embed-wrapper"> 
+                    <iframe title="Mr_ Baller3" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/937c9f86011f47edaeac896be62cad87/embed"> </iframe> 
+                </div>
                 <br><br>
                 <p>Here is Mr. Baller. A charcter that I did for my 3D animation class. I made an Idle, Jump, Attack, and Walk animation for him</p>
-                <iframe src="video/IdleJack.mp4" class ="artVideo2" id="JackI"></iframe>
-                <iframe src="video/AttackJack.mp4" class ="artVideo2" id="JackA"></iframe>
-                <iframe src="video/KnockOutJack.mp4" class ="artVideo2" id="JackK"></iframe>
-                <iframe src="video/WalkJack.mp4" class ="artVideo2" id="JackW"></iframe>
-                <button id="next2">next</button>
+                <div class="sketchfab-embed-wrapper"> 
+                    <iframe title="Knight_ Lumber Jack" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/6a13bf9b449a47af92a10e9972e64001/embed"> </iframe> 
+                </div>
                 <br><br>
                 <p>While I didn't made the lumberjack model for Glory for Goblins, I did do the animations for it such as Idle, Attack, KnockOut, and Walk.</p>
                 <br>
-                <iframe src="img/Axe.png"></iframe>
+                <div class="sketchfab-embed-wrapper"> 
+                    <iframe title="Axe3" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/9f336182dd1340ee9fb267969ac2b812/embed"> </iframe> 
+                </div>
                 <br>
                 <p>I also made the Axe model for the lumberjack.</p>
                 <br>
-                <iframe src="video/Crate.mp4"></iframe>
+                <div class="sketchfab-embed-wrapper"> 
+                    <iframe title="Crate" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/47be2ee5a3fe4722b9d941c0ddfb77fd/embed"> </iframe> 
+                </div>
                 <br>
                 <p>I made a crate for Glory for Goblins that are meant to be optional objectives for the players to free the goblins in these crates.</p>
             </div>
@@ -246,46 +249,6 @@
                             $("#homeB").fadeIn(500);
                         }
                     }
-                });
-                // Animation video slideshow
-                let currentVideo = 0;
-                // Get all animation videos
-                let videos = $(".artVideo");
-                // Hide all videos except the first
-                videos.hide();
-                videos.eq(currentVideo).show();
-                // Next button
-                $("#next").click(function() {
-                    // Hide the current video
-                    videos.eq(currentVideo).hide();
-                    // Move to the next video
-                    currentVideo++;
-                    // Return to the first video if at the end
-                    if (currentVideo >= videos.length) {
-                        currentVideo = 0;
-                    }
-                    // Display the next video
-                    videos.eq(currentVideo).fadeIn(500);
-                });
-                // Animation video slideshow
-                let currentVideo2 = 0;
-                // Get all animation videos
-                let videos2 = $(".artVideo2");
-                // Hide all videos except the first
-                videos2.hide();
-                videos2.eq(currentVideo2).show();
-                // Next button
-                $("#next2").click(function() {
-                    // Hide the current video
-                    videos2.eq(currentVideo2).hide();
-                    // Move to the next video
-                    currentVideo2++;
-                    // Return to the first video if at the end
-                    if (currentVideo2 >= videos2.length) {
-                        currentVideo2 = 0;
-                    }
-                    // Display the next video
-                    videos2.eq(currentVideo2).fadeIn(500);
                 });
             });
         </script>

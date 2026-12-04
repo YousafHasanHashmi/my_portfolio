@@ -206,25 +206,6 @@ button {
     color: #ffffff;
     text-shadow: #000000 5px 0 5px;
 }
-#next,
-#next2 {
-    color: #000000;
-    background-color: #9e091c;
-    font-family: "argent-pixel-cf", sans-serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(1.5rem, 3vw, 3.5em);
-    display: block;
-    border: none;
-    margin: 10px auto;
-    text-align: center;
-    padding: 5px 20px;
-}
-#next:hover,
-#next2:hover {
-    color: #ffffff;
-    text-shadow: #000000 5px 0 5px;
-}
 a {
     color: #000000;
     font-family: "argent-pixel-cf", sans-serif;
@@ -370,10 +351,6 @@ iframe {
     .backD,
     .back3D {
         font-size: clamp(1.2rem, 5vw, 1.7rem);
-    }
-    #next,
-    #next2 {
-        font-size: clamp(1.3rem, 6vw, 2rem);
     }
     #me {
         width: 100%;
