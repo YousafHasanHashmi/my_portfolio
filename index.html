@@ -37,7 +37,7 @@
             </div>
             <div class="content page" id="aboutPage">
                 <img src="img/Me.jpg" id = "me">
-                <p>Hi, my name is Yousaf Hashmi and I am a WVU student who is majoring in Game Design and Interactive Media and getting a masters in Game Design. I have skills in Unity, Unreal Engine, HTML, and Blender. I mainly focus on creating 3d enivornment such as assets and charcater models and animation for games as well as create intreactivity in games and websites.</p>
+                <p>Hi, my name is Yousaf Hasan Hashmi and I am a WVU student who is majoring in Game Design and Interactive Media and getting a masters in Game Design. I have skills in Unity, Unreal Engine, HTML, and Blender. I mainly focus on creating 3d enivornment such as assets and charcater models and animation for games as well as create intreactivity in games and websites.</p>
                 <a href="file/Yousaf Hasan Hashmi Resume (2).pdf" download="Yousaf-Hasan-Hashmi-Resume.pdf" class="download-btn" target="_blank"> View Resume (PDF)</a>
             </div>
             <div class="content back" id = "backAbout">
@@ -231,6 +231,20 @@
                     $("#home").fadeIn(500);
                     $("#homeW").fadeIn(500);
                     $("#homeB").fadeIn(500);
+                });
+                // Press E to go back to Home
+                $(document).keydown(function(event) {
+                    // Check if E was pressed
+                    if (event.key.toLowerCase() === "e") {
+                        // Only go home if a section is currently open
+                        if ($("#homeW").is(":hidden")) {
+                            $(".page").hide();
+                            $(".back").hide();
+                            $("#home").fadeIn(500);
+                            $("#homeW").fadeIn(500);
+                            $("#homeB").fadeIn(500);
+                        }
+                    }
                 });
                 // Animation video slideshow
                 let currentVideo = 0;
